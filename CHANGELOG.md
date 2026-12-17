@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- **`mbgs_pin_url( $url )`: keep a canonical-host URL out of the Brand host rewrite.** On a Brand host every canonical-host URL in the rendered page is moved to the browsed host, which also turned a deliberate cross-domain `<link rel="canonical">` (a Brand host's copy pointing at its home on the canonical host) and the matching JSON-LD `url` back into self-canonicals. A pinned URL carries a `mbgs-pinned.` label in front of its host, so the rewrite's host pattern no longer matches it, and a new last page-buffer pass (`Urls\PinnedUrl::restore()`, after the host rewrite, on every host) removes the label again in both the plain and the JSON-escaped form. For values printed into the rendered page only: REST, email and sitemap files never pass the restore. ([#24](https://github.com/the-another/multi-brand-global-styles/issues/24))
+
 ## [0.6.1] - 2026-09-11
 
 ### Fixed

@@ -30,6 +30,7 @@ use TheAnother\Plugin\MultiBrandGlobalStyles\Seo\SitemapXmlSubscription;
 use TheAnother\Plugin\MultiBrandGlobalStyles\Seo\VerificationDomains;
 use TheAnother\Plugin\MultiBrandGlobalStyles\Urls\HostCanonicalizer;
 use TheAnother\Plugin\MultiBrandGlobalStyles\Urls\HostRewriter;
+use TheAnother\Plugin\MultiBrandGlobalStyles\Urls\PinnedUrl;
 use TheAnother\Plugin\MultiBrandGlobalStyles\Urls\RequestHomeUrl;
 
 /**
@@ -269,11 +270,20 @@ class Plugin {
 				array(
 					array( $c->get( 'variable_substitution_service' ), 'replace' ),
 					array( $c->get( 'image_url_replacer' ), 'replace' ),
-					// LAST: the image URL map's keys carry canonical-host URLs,
-					// so hosts must still be canonical when the image pass runs.
+					// After the image pass: the image URL map's keys carry
+					// canonical-host URLs, so hosts must still be canonical
+					// when the image pass runs.
 					array( $c->get( 'host_rewriter' ), 'replace' ),
+					// LAST, on every host: pinned URLs were hidden from the
+					// host rewrite above and are put back here.
+					array( $c->get( 'pinned_url' ), 'restore' ),
 				)
 			)
+		);
+
+		$this->container->register(
+			'pinned_url',
+			fn() => new PinnedUrl()
 		);
 
 		$this->container->register(
