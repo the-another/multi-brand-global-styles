@@ -86,8 +86,13 @@ test.describe( 'global styles scoping', () => {
 		// The default theme's header template part renders the header
 		// Navigation block; the footer template part renders two more
 		// nav.wp-block-navigation instances (footer link columns), so scope
-		// to the header landmark to get the one real site-navigation nav.
-		const nav = page.locator( 'header nav.wp-block-navigation' );
+		// to the header landmark to get the real site-navigation nav. Since
+		// WordPress 7.2 the default header carries more than one, so take the
+		// first one a visitor can see.
+		const nav = page
+			.locator( 'header nav.wp-block-navigation' )
+			.filter( { visible: true } )
+			.first();
 		await expect( nav ).toBeVisible();
 		await expect( nav.getByRole( 'link' ).first() ).toBeVisible();
 	} );
@@ -99,7 +104,10 @@ test.describe( 'global styles scoping', () => {
 
 		// See note above: scope to the header landmark to avoid matching the
 		// footer's nav.wp-block-navigation instances too.
-		const nav = page.locator( 'header nav.wp-block-navigation' );
+		const nav = page
+			.locator( 'header nav.wp-block-navigation' )
+			.filter( { visible: true } )
+			.first();
 		await expect( nav ).toBeVisible();
 		await expect( nav.getByRole( 'link' ).first() ).toBeVisible();
 	} );
