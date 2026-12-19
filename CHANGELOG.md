@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-19
+
 ### Added
 - **`mbgs_pin_url( $url )`: keep a canonical-host URL out of the Brand host rewrite.** On a Brand host every canonical-host URL in the rendered page is moved to the browsed host, which also turned a deliberate cross-domain `<link rel="canonical">` (a Brand host's copy pointing at its home on the canonical host) and the matching JSON-LD `url` back into self-canonicals. A pinned URL carries a `mbgs-pinned.` label in front of its host, so the rewrite's host pattern no longer matches it, and a new last page-buffer pass (`Urls\PinnedUrl::restore()`, after the host rewrite, on every host) removes the label again in both the plain and the JSON-escaped form. For values printed into the rendered page only: REST, email and sitemap files never pass the restore. ([#24](https://github.com/the-another/multi-brand-global-styles/issues/24))
 
@@ -116,7 +118,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Optional default Brand as the fallback for unmatched requests.
 - Duplicate-rule rejection with an admin notice; overlapping-but-different rules allowed by design.
 
-[Unreleased]: https://github.com/theanother/the-another-multi-brand-global-styles/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/theanother/the-another-multi-brand-global-styles/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/theanother/the-another-multi-brand-global-styles/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/theanother/the-another-multi-brand-global-styles/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/theanother/the-another-multi-brand-global-styles/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/theanother/the-another-multi-brand-global-styles/compare/v0.5.0...v0.5.1

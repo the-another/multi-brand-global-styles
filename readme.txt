@@ -4,7 +4,7 @@ Tags: multi-brand, global styles, branding, theme-json, variables
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.6.1
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,10 @@ Users with the `edit_theme_options` capability (administrators by default) — t
 No — registering the exact same rule twice is rejected with an admin notice. Overlapping-but-different rules (e.g. `site.com` on one Brand and `site.com/farm` on another) are allowed by design.
 
 == Changelog ==
+
+
+= 0.7.0 - 2026-12-19 =
+* Add: `mbgs_pin_url()` keeps a canonical-host URL out of the Brand host rewrite.
 
 = 0.6.1 - 2026-09-11 =
 * Fix: Sitemaps are served efficiently again on sites that also run The Another SEO. Activating this plugin made that plugin stop streaming its sitemap files and read each one fully into memory instead — on every sitemap request, whether or not the domain being served needed any URL rewriting at all. The rewrite is now requested only on requests that actually have something to rewrite: a domain served by a Brand with URL rewriting switched on. Requests on the site's own canonical domain, and sites where no Brand uses URL rewriting, go back to the cheaper path. Sitemap contents are unchanged on every domain.
