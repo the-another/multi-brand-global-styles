@@ -32,6 +32,7 @@ use TheAnother\Plugin\MultiBrandGlobalStyles\Seo\SitemapXmlSubscription;
 use TheAnother\Plugin\MultiBrandGlobalStyles\Seo\VerificationDomains;
 use TheAnother\Plugin\MultiBrandGlobalStyles\Urls\HostCanonicalizer;
 use TheAnother\Plugin\MultiBrandGlobalStyles\Urls\HostRewriter;
+use TheAnother\Plugin\MultiBrandGlobalStyles\Urls\PinnedUrl;
 use WP_Post;
 
 // Plugin::start() wires and constructs every real service in the container
@@ -185,9 +186,10 @@ class PluginTest extends TestCase {
 				VariableSubstitutionService::class,
 				ImageUrlReplacer::class,
 				HostRewriter::class,
+				PinnedUrl::class,
 			),
 			array_map( static fn( array $transformer ): string => get_class( $transformer[0] ), $transformers ),
-			'Host rewrite must run LAST: the image URL map keys carry canonical-host URLs.'
+			'Host rewrite runs after the image pass (its map keys carry canonical-host URLs), and the pin restore runs last.'
 		);
 	}
 

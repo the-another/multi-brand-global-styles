@@ -62,3 +62,36 @@ if ( ! function_exists( 'mbgs_request_home_url' ) ) {
 		return apply_filters( 'mbgs_request_home_url', $brand_aware, $url );
 	}
 }
+
+if ( ! function_exists( 'mbgs_pin_url' ) ) {
+	/**
+	 * Keep a canonical-host URL out of the Brand host rewrite.
+	 *
+	 * On a Brand host, every URL on the site's own home/siteurl host in the
+	 * rendered page is moved to the browsed host. A URL that must name the
+	 * canonical host on purpose (a cross-domain canonical link, or the
+	 * matching JSON-LD `url`) is passed through this first, and the page then
+	 * carries it unchanged.
+	 *
+	 * Only for values printed into the rendered HTML page: the page buffer
+	 * removes the marker, and no other egress (REST, email, sitemap files)
+	 * does. Guard with `function_exists()`: with this plugin inactive nothing
+	 * is rewritten, and the plain URL is already right.
+	 *
+	 * @since 0.7.0
+	 *
+	 * @param mixed $url Absolute http(s) URL; anything else comes back unchanged.
+	 * @return mixed Pinned URL, or the input unchanged.
+	 */
+	function mbgs_pin_url( mixed $url ): mixed {
+		if ( ! is_string( $url ) ) {
+			return $url;
+		}
+
+		$container = Container::get_instance();
+
+		return $container->has( 'pinned_url' )
+			? $container->get( 'pinned_url' )->pin( $url )
+			: $url;
+	}
+}
